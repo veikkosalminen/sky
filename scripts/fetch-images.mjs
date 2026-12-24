@@ -31,8 +31,12 @@ async function get(url) {
 
 async function query(host, params) {
     const search = new URLSearchParams({action: "query", format: "json", formatversion: 2, redirects: 1, ...params})
-    const {query} = await (await get(`https://${host}/w/api.php?${search}`)).json()
-    return query?.pages ?? []
+    for (let attempt = 1; ; attempt++) {
+        const {query, error} = await (await get(`https://${host}/w/api.php?${search}`)).json()
+        if (!error) return query?.pages ?? []
+        if (attempt === 5) throw new Error(error.info)
+        await sleep(attempt * 5000)
+    }
 }
 
 function toText(html = "") {
