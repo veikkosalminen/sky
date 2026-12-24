@@ -123,6 +123,8 @@ html:has(.full-screen[open]) { overflow: hidden; }
 .object-view dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 18px; margin: 14px 0; }
 .object-view dt { color: var(--muted); }
 .object-view dd { margin: 0; }
+.object-view .credit { margin-top: 8px; overflow-wrap: anywhere; }
+.object-view .credit a { color: inherit; }
 .object-view .links a { padding: 8px 0; color: var(--link); }
 .big-map { justify-self: center; text-align: center; }
 .big-map .facts { justify-content: center; margin-top: 8px; }

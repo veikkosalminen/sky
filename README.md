@@ -24,3 +24,8 @@ A pull request gets a preview address. Merging to `main` publishes the site.
 
 - Calculations of the sun, the moon and planets: https://github.com/0xStarcat/Moshier-Ephemeris-JS (in `public/vendor`)
 - Address search: OpenStreetMap Nominatim ([usage policy](https://operations.osmfoundation.org/policies/nominatim/))
+- Pictures: Wikimedia Commons, credits in `public/js/data/images.js`
+
+## Pictures
+
+The "Fetch images" workflow downloads a freely licensed picture for each object when `sky-objects.js` or `scripts/` changes on a branch. To choose another picture, set its Commons file name in `scripts/image-sources.json`.

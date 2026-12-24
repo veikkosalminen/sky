@@ -1,4 +1,5 @@
 import {getAltaz, getEphemeris, getMoonAndSun} from "./astronomy.js"
+import {IMAGES} from "./data/images.js"
 import {getSkyObjects} from "./data/sky-objects.js"
 import {parseSexagesimal, radecToAltaz} from "./radec-to-altaz.js"
 
@@ -7,19 +8,6 @@ const MAX_MAGNITUDE = 8.5
 
 const GALAXIES = ["SG", "EG", "IR", "IG"]
 const NEBULAE = ["DN", "PN", "SNR"]
-
-// Image folders of astropixels.com by object type
-const IMAGE_FOLDERS = {
-    OC: "openclusters",
-    GC: "globularclusters",
-    dbl: "stars",
-    SG: "galaxies",
-    EG: "galaxies",
-    IR: "galaxies",
-    IG: "galaxies",
-    PN: "planetarynebulae",
-    DN: "diffusenebulae",
-}
 
 const TYPE_NAMES = {
     OC: "Open cluster",
@@ -76,7 +64,7 @@ export function getBestObjects(view, {filter, sector}) {
         ...addLunarData(lunarTargets, view),
     ]
         .filter((object) => matchesFilter(object, filter) && isInSector(object, sector))
-        .map((object) => ({...object, points: object.type === "lunar" ? getLunarPoints(object, moon) : getPoints(object)}))
+        .map((object) => ({...object, image: IMAGES[object.name], points: object.type === "lunar" ? getLunarPoints(object, moon) : getPoints(object)}))
         .sort((a, b) => b.points - a.points)
 }
 
@@ -90,15 +78,9 @@ function addDeepSkyData(objects, view) {
             altaz: radecToAltaz(radec, view),
             constellation: CONSTELLATIONS[object.constellation],
             kind: object.name === "M1" ? "Supernova remnant" : TYPE_NAMES[object.messiertype],
-            img: object.img ?? getMessierImage(object),
             links: getLinks(object, object.wiki ?? `Messier_${object.name.substring(1)}`, view),
         }
     })
-}
-
-function getMessierImage({name, type, messiertype}) {
-    const folder = name === "M1" ? "supernovae" : IMAGE_FOLDERS[messiertype]
-    return type === "messier" && folder ? `https://wsrv.nl/?url=astropixels.com/${folder}/images/${name}-01z.jpg` : null
 }
 
 function addPlanetData(planets, view) {

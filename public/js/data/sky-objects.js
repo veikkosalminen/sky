@@ -1232,7 +1232,7 @@ export function getSkyObjects() {
     others: [
         { name:"Albireo", stars: 3, type:"others", ra: "19:30:43",
             dec: "+27:57:34",
-            "magnitude": "5.11",description:"Gold and blue pair.", img: "https://upload.wikimedia.org/wikipedia/commons/f/f5/NewAlbireo.jpg", messiertype: "dbl", constellation: "CYG", wiki: "Albireo" },
+            "magnitude": "5.11",description:"Gold and blue pair.", messiertype: "dbl", constellation: "CYG", wiki: "Albireo" },
         { name: "Double Cluster", type: "others", isNew: true, messiertype: "OC", ra: "2:20:45", dec: "+57:07:55", magnitude: "3.7", constellation: "PER", NGC: "869, 884", id: "NGC869", stars: 3, wiki: "Double_Cluster", description: "Two bright clusters side by side. Use low magnification." },
         { name: "NGC 457", type: "others", isNew: true, messiertype: "OC", ra: "1:19:33", dec: "+58:17:27", magnitude: "6.4", constellation: "CAS", NGC: "457", stars: 2, wiki: "NGC_457", description: "Owl cluster, also called the ET cluster. Two bright stars are the eyes." },
         { name: "NGC 7789", type: "others", isNew: true, messiertype: "OC", ra: "23:57:24", dec: "+56:42:30", magnitude: "6.7", constellation: "CAS", NGC: "7789", stars: 2, wiki: "NGC_7789", description: "Caroline’s Rose. Rich cluster of faint stars." },
@@ -1259,11 +1259,11 @@ export function getSkyObjects() {
     ],
 
     planets: [
-        { name:"Mars", stars: 3, type:"planet", description:"Planet", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Tharsis_and_Valles_Marineris_-_Mars_Orbiter_Mission_%2830055660701%29.png/600px-Tharsis_and_Valles_Marineris_-_Mars_Orbiter_Mission_%2830055660701%29.png?20180820062234"},
-        { name:"Saturn", stars: 3, type:"planet", description:"Planet", img: "https://space-facts.com/wp-content/uploads/saturn.png"},
-        { name:"Venus", stars: 2, type:"planet", description:"Planet", img: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg?20151107142137"},
-        { name:"Jupiter", stars: 3, type:"planet", description:"Planet", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Jupiter.jpg/600px-Jupiter.jpg"},
-        { name:"Moon", stars: 3, type:"planet", description:"Earth’s moon", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/631px-FullMoon2010.jpg"},
+        { name:"Mars", stars: 3, type:"planet", description:"Planet"},
+        { name:"Saturn", stars: 3, type:"planet", description:"Planet"},
+        { name:"Venus", stars: 2, type:"planet", description:"Planet"},
+        { name:"Jupiter", stars: 3, type:"planet", description:"Planet"},
+        { name:"Moon", stars: 3, type:"planet", description:"Earth’s moon"},
         { name: "Mercury", type: "planet", isNew: true, stars: 1, description: "Planet, always close to the sun", wiki: "Mercury_(planet)" },
         { name: "Uranus", type: "planet", isNew: true, stars: 2, magnitude: 5.7, description: "Planet, a tiny blue-green disk" },
         { name: "Neptune", type: "planet", isNew: true, stars: 1, magnitude: 7.8, description: "Planet, looks like a faint blue star" },
@@ -1271,20 +1271,19 @@ export function getSkyObjects() {
 
     lunarTargets: [
                 
-        { name: "Apollo 11", type: "lunar", lat: 0.67416, lon: 23.47314, wiki: "https://en.wikipedia.org/wiki/Apollo_11", img: "https://live.staticflickr.com/7656/17044835299_a25186a08f_b.jpg"},
-        { name: "Apollo 12", type: "lunar", lat: 3.01239, lon: -23.42157, wiki: "https://en.wikipedia.org/wiki/Apollo_12", img: "https://live.staticflickr.com/7674/17044838559_dd5a5ca998_b.jpg"},
-        { name: "Apollo 14", type: "lunar", lat: -3.64530, lon: -17.47136, wiki: "https://en.wikipedia.org/wiki/Apollo_14", img: "https://live.staticflickr.com/7693/16610813543_1cd8cb69bc_h.jpg"},
-        { name: "Apollo 15", type: "lunar", lat: 26.1322, lon: 3.6339, wiki: "https://en.wikipedia.org/wiki/Apollo_15", img: "https://live.staticflickr.com/7716/16611314493_a29c95a0ed_b.jpg"},
-        { name: "Apollo 16", type: "lunar", lat: -8.97301, lon: 15.50019, wiki: "https://en.wikipedia.org/wiki/Apollo_16", img: "https://live.staticflickr.com/5344/17230468331_0a5793ef72_h.jpg"},
-        { name: "Apollo 17", type: "lunar", lat: 20.1908, lon: 30.7717, wiki: "https://en.wikipedia.org/wiki/Apollo_17", img: "https://live.staticflickr.com/5345/17205076446_911061f0d2_h.jpg"},
+        { name: "Apollo 11", type: "lunar", lat: 0.67416, lon: 23.47314, wiki: "https://en.wikipedia.org/wiki/Apollo_11"},
+        { name: "Apollo 12", type: "lunar", lat: 3.01239, lon: -23.42157, wiki: "https://en.wikipedia.org/wiki/Apollo_12"},
+        { name: "Apollo 14", type: "lunar", lat: -3.64530, lon: -17.47136, wiki: "https://en.wikipedia.org/wiki/Apollo_14"},
+        { name: "Apollo 15", type: "lunar", lat: 26.1322, lon: 3.6339, wiki: "https://en.wikipedia.org/wiki/Apollo_15"},
+        { name: "Apollo 16", type: "lunar", lat: -8.97301, lon: 15.50019, wiki: "https://en.wikipedia.org/wiki/Apollo_16"},
+        { name: "Apollo 17", type: "lunar", lat: 20.1908, lon: 30.7717, wiki: "https://en.wikipedia.org/wiki/Apollo_17"},
 
         { 
             name: "Archimedes", 
             type: "lunar", 
             description: "Archimedes Crater lies at 30° north latitude centered between the eastern and western limbs. This 52-mile-wide (83 kilometers) impact crater lies just northwest of the Moon’s largest mountain range, the Montes Apenninus.", 
             lat: 39.7, lon: -4.2, 
-            wiki: "https://en.wikipedia.org/wiki/Archimedes_(crater)", 
-            img: "https://astronomy.com/-/media/Images/News%20and%20Observing/News/2020/01/moon2.png?mw=1000&mh=800"
+            wiki: "https://en.wikipedia.org/wiki/Archimedes_(crater)"
         },
 
         { 
@@ -1292,8 +1291,7 @@ export function getSkyObjects() {
             type: "lunar", 
             description: "Sinus Iridum, the Bay of Rainbows, on the Moon’s northwestern edge, spans a whopping 162 miles (260 km). Flanking Sinus Iridum to the north is the C-shaped mountain range Montes Jura.", 
             lat: 45.01, lon: -31.67, 
-            wiki: "https://en.wikipedia.org/wiki/Sinus_Iridum", 
-            img: "https://astronomy.com/-/media/Images/News%20and%20Observing/News/2020/01/moon3.png?mw=1000&mh=800"
+            wiki: "https://en.wikipedia.org/wiki/Sinus_Iridum"
         },
 
         { 
@@ -1301,8 +1299,7 @@ export function getSkyObjects() {
             type: "lunar", 
             description: "Clavius Crater ranks as the third-largest crater on the Moon’s nearside. It’s visible to the naked eye and spans 140 miles (225 km). But it’s what’s in Clavius that I suggest you observe. Look for the crater chain of decreasing size that begins at Clavius’ eastern wall. ", 
             lat: -58.4, lon: -14.4, 
-            wiki: "https://en.wikipedia.org/wiki/Clavius_(crater)", 
-            img: "https://astronomy.com/-/media/Images/News%20and%20Observing/News/2020/01/moon4.png?mw=1000&mh=800"
+            wiki: "https://en.wikipedia.org/wiki/Clavius_(crater)"
         },
 
         { 
@@ -1310,8 +1307,7 @@ export function getSkyObjects() {
             type: "lunar", 
             description: "Copernicus Crater is one of the Moon’s most famous formations. This impact marks the center of a system of bright rays that extends for up to 500 miles (800 km). Copernicus measures 58 miles (93 km) wide. ", 
             lat: 9.62, lon: -20.08, 
-            wiki: "https://en.wikipedia.org/wiki/Copernicus_(lunar_crater)", 
-            img: "https://astronomy.com/-/media/Images/News%20and%20Observing/News/2020/01/moon5.png?mw=1000&mh=800"
+            wiki: "https://en.wikipedia.org/wiki/Copernicus_(lunar_crater)"
         },
 
         

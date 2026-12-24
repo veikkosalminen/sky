@@ -46,7 +46,7 @@ function toText(html = "") {
 
 async function searchImages(words) {
     const pages = await query("commons.wikimedia.org", {
-        generator: "search", gsrsearch: `${words} filetype:bitmap`, gsrnamespace: 6, gsrlimit: 25,
+        generator: "search", gsrsearch: `${words} filetype:bitmap`, gsrnamespace: 6, gsrlimit: 15,
         prop: "imageinfo", iiprop: "size|extmetadata",
     })
     return pages.sort((a, b) => a.index - b.index).map(({title, imageinfo: [{width, height, extmetadata}]}) =>

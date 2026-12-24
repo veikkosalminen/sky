@@ -39,7 +39,7 @@ export function skyMap({goal, telescope, size}) {
 /** The moon with a circle around the target */
 export function moonMap({lat, lon}, size) {
     return h("div", {class: "moon-map", style: `width: ${size}px; height: ${size}px`},
-        h("img", {width: size, height: size, alt: "", src: "https://www.solarsystemscope.com/spacepedia/images/handbook/renders/moon.png"}),
+        h("img", {width: size, height: size, alt: "", src: "images/moon-map.webp"}),
         svg(size, {},
             circle(CENTER + lon / 90 * RADIUS, CENTER - lat / 90 * RADIUS, 70, {stroke: TARGET_COLOR, fill: "none", "stroke-width": size < 100 ? 28 : 12}),
         ),

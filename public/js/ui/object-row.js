@@ -6,9 +6,9 @@ import {openObject} from "./object-view.js"
 const MAP_SIZE = 44
 
 export function objectRow(object) {
-    const {name, kind, isNew, img, points, description, links} = object
+    const {name, kind, isNew, image, points, description, links} = object
     const isLunar = object.type === "lunar"
-    const photo = img && h("img", {src: img, alt: "", loading: "lazy", onerror: () => photo.remove()})
+    const photo = image && h("img", {src: `images/${image.slug}-small.webp`, alt: "", loading: "lazy", onerror: () => photo.remove()})
 
     const open = (event) => {
         if (!event.target.closest("a")) openObject(object)
