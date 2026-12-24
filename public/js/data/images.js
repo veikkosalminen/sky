@@ -723,10 +723,10 @@ export const IMAGES = {
     },
     "M104": {
         "slug": "m104",
-        "file": "The Sombrero Galaxy DylanODonnell.jpg",
-        "author": "Dylan O'Donnell, deography.com",
-        "license": "CC0",
-        "source": "https://commons.wikimedia.org/wiki/File:The_Sombrero_Galaxy_DylanODonnell.jpg"
+        "file": "Sombrero Galaxy– The Universe’s Dusty Brimmed Hat (noirlab2612a).jpg",
+        "author": "CTIO/NOIRLab/DOE/NSF/AURA; Image Processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin & M.",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sombrero_Galaxy%E2%80%93_The_Universe%E2%80%99s_Dusty_Brimmed_Hat_(noirlab2612a).jpg"
     },
     "M105": {
         "slug": "m105",
@@ -765,10 +765,10 @@ export const IMAGES = {
     },
     "M110": {
         "slug": "m110",
-        "file": "Dwarf Elliptical Galaxy Messier 110.png",
-        "author": "NASA Hubble",
-        "license": "CC BY 2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Dwarf_Elliptical_Galaxy_Messier_110.png"
+        "file": "Noao-m110-cropped.jpg",
+        "author": "NOIRLAB / NSF / AURA",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Noao-m110-cropped.jpg"
     },
     "Albireo": {
         "slug": "albireo",
@@ -814,10 +814,10 @@ export const IMAGES = {
     },
     "Mizar": {
         "slug": "mizar",
-        "file": "Mizar and Alcor.jpg",
-        "author": "Nikolay Nikolov",
-        "license": "CC BY-SA 4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Mizar_and_Alcor.jpg"
+        "file": "Mizar and Alcor.png",
+        "author": "Chuck Ayoub",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mizar_and_Alcor.png"
     },
     "Almach": {
         "slug": "almach",
@@ -828,10 +828,10 @@ export const IMAGES = {
     },
     "Epsilon Lyrae": {
         "slug": "epsilon-lyrae",
-        "file": "Epsilon Lyrae the double-double.jpg",
-        "author": "Nikolay NIkolov",
-        "license": "CC BY-SA 4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Epsilon_Lyrae_the_double-double.jpg"
+        "file": "Double Double June 9 2025.png",
+        "author": "Minnastronomer",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Double_Double_June_9_2025.png"
     },
     "Castor": {
         "slug": "castor",
