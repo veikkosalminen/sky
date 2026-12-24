@@ -805,6 +805,18 @@ export function getSkyObjects() {
             "description": ""
         },
         {
+            "name": "M73",
+            "type": "messier",
+            "isNew": true,
+            "NGC": "6994",
+            "constellation": "AQR",
+            "ra": "20:58:56",
+            "dec": "-12:38:08",
+            "magnitude": "8.9",
+            "messiertype": "AST",
+            "description": "Four faint stars in a Y shape."
+        },
+        {
             "name": "M74",
             "type": "messier",
             "NGC": "628",
@@ -812,7 +824,7 @@ export function getSkyObjects() {
             "ra": "1:37:00",
             "dec": "+15:47:00",
             "magnitude": "9.2",
-            "messiertype": "S",
+            "messiertype": "SG",
             "description": ""
         },
         {
@@ -1104,6 +1116,19 @@ export function getSkyObjects() {
             "description": ""
         },
         {
+            "name": "M101",
+            "type": "messier",
+            "isNew": true,
+            "NGC": "5457",
+            "constellation": "UMA",
+            "ra": "14:03:13",
+            "dec": "+54:20:56",
+            "magnitude": "7.9",
+            "stars": 2,
+            "messiertype": "SG",
+            "description": "Pinwheel galaxy. Large and faint, needs a dark sky."
+        },
+        {
             "name": "M102",
             "type": "messier",
             "NGC": "5457",
@@ -1207,7 +1232,30 @@ export function getSkyObjects() {
     others: [
         { name:"Albireo", stars: 3, type:"others", ra: "19:30:43",
             dec: "+27:57:34",
-            "magnitude": "5.11",description:"Double star", img: "https://upload.wikimedia.org/wikipedia/commons/f/f5/NewAlbireo.jpg" }
+            "magnitude": "5.11",description:"Gold and blue pair.", img: "https://upload.wikimedia.org/wikipedia/commons/f/f5/NewAlbireo.jpg", messiertype: "dbl", constellation: "CYG", wiki: "Albireo" },
+        { name: "Double Cluster", type: "others", isNew: true, messiertype: "OC", ra: "2:20:45", dec: "+57:07:55", magnitude: "3.7", constellation: "PER", NGC: "869, 884", id: "NGC869", stars: 3, wiki: "Double_Cluster", description: "Two bright clusters side by side. Use low magnification." },
+        { name: "NGC 457", type: "others", isNew: true, messiertype: "OC", ra: "1:19:33", dec: "+58:17:27", magnitude: "6.4", constellation: "CAS", NGC: "457", stars: 2, wiki: "NGC_457", description: "Owl cluster, also called the ET cluster. Two bright stars are the eyes." },
+        { name: "NGC 7789", type: "others", isNew: true, messiertype: "OC", ra: "23:57:24", dec: "+56:42:30", magnitude: "6.7", constellation: "CAS", NGC: "7789", stars: 2, wiki: "NGC_7789", description: "Caroline’s Rose. Rich cluster of faint stars." },
+        { name: "Coathanger", type: "others", isNew: true, messiertype: "OC", ra: "19:25:24", dec: "+20:11:00", magnitude: "3.6", constellation: "VUL", id: "Cr399", stars: 2, wiki: "Brocchi%27s_Cluster", description: "Star pattern shaped like a coat hanger. Best with binoculars." },
+        { name: "Hyades", type: "others", isNew: true, messiertype: "OC", ra: "4:27:00", dec: "+16:00:00", magnitude: "0.5", constellation: "TAU", id: "Mel25", stars: 2, wiki: "Hyades_(star_cluster)", description: "Large V shape around Aldebaran. Best with binoculars." },
+        { name: "Mizar", type: "others", isNew: true, messiertype: "dbl", ra: "13:23:55", dec: "+54:55:31", magnitude: "2.2", constellation: "UMA", stars: 3, wiki: "Mizar", description: "Easy pair in the handle of the Big Dipper, with Alcor next to it." },
+        { name: "Almach", type: "others", isNew: true, messiertype: "dbl", ra: "2:03:54", dec: "+42:19:47", magnitude: "2.1", constellation: "AND", stars: 3, wiki: "Gamma_Andromedae", description: "Gold and blue pair." },
+        { name: "Epsilon Lyrae", type: "others", isNew: true, messiertype: "dbl", ra: "18:44:20", dec: "+39:40:12", magnitude: "4.7", constellation: "LYR", id: "HIP91919", stars: 3, wiki: "Epsilon_Lyrae", description: "Double Double. Both stars split into two at high magnification." },
+        { name: "Castor", type: "others", isNew: true, messiertype: "dbl", ra: "7:34:36", dec: "+31:53:18", magnitude: "1.6", constellation: "GEM", stars: 2, wiki: "Castor_(star)", description: "Two bright white stars close together." },
+        { name: "Izar", type: "others", isNew: true, messiertype: "dbl", ra: "14:44:59", dec: "+27:04:27", magnitude: "2.4", constellation: "BOO", stars: 2, wiki: "Epsilon_Bo%C3%B6tis", description: "Tight orange and blue pair. Needs high magnification." },
+        { name: "NGC 7662", type: "others", isNew: true, messiertype: "PN", ra: "23:25:54", dec: "+42:32:06", magnitude: "8.3", constellation: "AND", NGC: "7662", stars: 2, wiki: "NGC_7662", description: "Blue Snowball. Small, bright and bluish." },
+        { name: "NGC 6543", type: "others", isNew: true, messiertype: "PN", ra: "17:58:33", dec: "+66:38:00", magnitude: "9.0", constellation: "DRA", NGC: "6543", stars: 2, wiki: "Cat%27s_Eye_Nebula", description: "Cat’s Eye nebula. Small and bright." },
+        { name: "NGC 2392", type: "others", isNew: true, messiertype: "PN", ra: "7:29:11", dec: "+20:54:43", magnitude: "9.6", constellation: "GEM", NGC: "2392", stars: 2, wiki: "NGC_2392", description: "Bright centre with a faint halo." },
+        { name: "NGC 6826", type: "others", isNew: true, messiertype: "PN", ra: "19:44:48", dec: "+50:31:30", magnitude: "9.4", constellation: "CYG", NGC: "6826", stars: 2, wiki: "NGC_6826", description: "Blinking planetary. Seems to vanish when you look straight at it." },
+        { name: "NGC 6960", type: "others", isNew: true, messiertype: "SNR", ra: "20:45:58", dec: "+30:35:43", magnitude: "7.0", constellation: "CYG", NGC: "6960", stars: 2, wiki: "Veil_Nebula", description: "Western Veil. Needs a dark sky, an OIII filter helps a lot." },
+        { name: "NGC 6992", type: "others", isNew: true, messiertype: "SNR", ra: "20:56:19", dec: "+31:44:34", magnitude: "7.0", constellation: "CYG", NGC: "6992", stars: 2, wiki: "Veil_Nebula", description: "Eastern Veil. Needs a dark sky, an OIII filter helps a lot." },
+        { name: "NGC 2403", type: "others", isNew: true, messiertype: "SG", ra: "7:36:51", dec: "+65:36:09", magnitude: "8.4", constellation: "CAM", NGC: "2403", stars: 2, wiki: "NGC_2403", description: "Large and bright galaxy." },
+        { name: "NGC 891", type: "others", isNew: true, messiertype: "SG", ra: "2:22:33", dec: "+42:20:57", magnitude: "10.0", constellation: "AND", NGC: "891", stars: 1, wiki: "NGC_891", description: "Edge-on galaxy with a dark dust lane. Needs a dark sky." },
+        { name: "NGC 4565", type: "others", isNew: true, messiertype: "SG", ra: "12:36:21", dec: "+25:59:16", magnitude: "10.1", constellation: "COM", NGC: "4565", stars: 2, wiki: "NGC_4565", description: "Needle galaxy, a thin edge-on streak." },
+        { name: "NGC 7331", type: "others", isNew: true, messiertype: "SG", ra: "22:37:04", dec: "+34:24:56", magnitude: "9.4", constellation: "PEG", NGC: "7331", stars: 1, wiki: "NGC_7331", description: "Tilted spiral galaxy." },
+        { name: "Omega Centauri", type: "others", isNew: true, messiertype: "GC", ra: "13:26:46", dec: "-47:28:37", magnitude: "5.3", constellation: "CEN", NGC: "5139", id: "NGC5139", stars: 3, wiki: "Omega_Centauri", description: "The brightest globular cluster in the sky." },
+        { name: "Carina Nebula", type: "others", isNew: true, messiertype: "DN", ra: "10:45:09", dec: "-59:52:00", magnitude: "3.0", constellation: "CAR", NGC: "3372", id: "NGC3372", stars: 3, wiki: "Carina_Nebula", description: "Huge bright nebula around Eta Carinae." },
+        { name: "47 Tucanae", type: "others", isNew: true, messiertype: "GC", ra: "0:24:05", dec: "-72:04:53", magnitude: "4.1", constellation: "TUC", NGC: "104", id: "NGC104", stars: 3, wiki: "47_Tucanae", description: "The second brightest globular cluster in the sky." },
     ],
 
     planets: [
@@ -1216,6 +1264,9 @@ export function getSkyObjects() {
         { name:"Venus", stars: 2, type:"planet", description:"Planet", img: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg?20151107142137"},
         { name:"Jupiter", stars: 3, type:"planet", description:"Planet", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Jupiter.jpg/600px-Jupiter.jpg"},
         { name:"Moon", stars: 3, type:"planet", description:"Earth’s moon", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/631px-FullMoon2010.jpg"},
+        { name: "Mercury", type: "planet", isNew: true, stars: 1, description: "Planet, always close to the sun", wiki: "Mercury_(planet)" },
+        { name: "Uranus", type: "planet", isNew: true, stars: 2, magnitude: 5.7, description: "Planet, a tiny blue-green disk" },
+        { name: "Neptune", type: "planet", isNew: true, stars: 1, magnitude: 7.8, description: "Planet, looks like a faint blue star" },
     ],
 
     lunarTargets: [

@@ -10,16 +10,16 @@ const UPDATE_INTERVAL = 1000
 
 /** Shows everything about the object on the whole screen */
 export function openObject(object) {
-    const {name, kind, img, description, links} = object
+    const {name, kind, isNew, img, description, links} = object
     const map = object.type === "lunar" ? {element: moonMap(object, MAP_SIZE)} : telescopeMap(object)
-    const photo = h("img", {class: "big-photo", src: img, alt: name, onerror: () => photo.remove()})
+    const photo = img && h("img", {class: "big-photo", src: img, alt: name, onerror: () => photo.remove()})
 
     openModal(
         () => h("article", {class: "object-view"},
             photo,
             h("div", {class: "body"},
                 h("div", null,
-                    h("h2", null, name),
+                    h("h2", null, name, isNew && h("span", {class: "new"}, "New")),
                     kind && h("p", {class: "kind"}, kind),
                     description && h("p", {class: "description"}, description),
                     h("dl", null, getFacts(object).map(([label, value]) => [h("dt", null, label), h("dd", null, value)])),

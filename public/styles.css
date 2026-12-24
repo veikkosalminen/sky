@@ -79,6 +79,7 @@ h1 { font-size: 24px; font-weight: 600; line-height: 1.25; }
 .details { flex: 1; min-width: 0; }
 .object h2 { font-size: 17px; font-weight: 600; line-height: 1.25; }
 .kind { margin-left: 8px; color: var(--muted); font-size: 14px; font-weight: 400; }
+.new { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 3px; background: var(--target); color: var(--night); font-size: 12px; font-weight: 600; line-height: 18px; vertical-align: 2px; }
 .facts, .links { display: flex; flex-wrap: wrap; gap: 0 14px; }
 .details .facts { margin: 2px 0; }
 .details p:not(.facts) { color: var(--muted); font-size: 14px; }

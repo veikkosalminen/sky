@@ -6,9 +6,9 @@ import {openObject} from "./object-view.js"
 const MAP_SIZE = 44
 
 export function objectRow(object) {
-    const {name, kind, img, points, description, links} = object
+    const {name, kind, isNew, img, points, description, links} = object
     const isLunar = object.type === "lunar"
-    const photo = h("img", {src: img, alt: "", loading: "lazy", onerror: () => photo.remove()})
+    const photo = img && h("img", {src: img, alt: "", loading: "lazy", onerror: () => photo.remove()})
 
     const open = (event) => {
         if (!event.target.closest("a")) openObject(object)
@@ -17,7 +17,7 @@ export function objectRow(object) {
     return h("li", {class: "object", onclick: open},
         h("div", {class: "photo"}, photo),
         h("div", {class: "details"},
-            h("h2", null, h("button", null, name), kind && h("span", {class: "kind"}, kind)),
+            h("h2", null, h("button", null, name), isNew && h("span", {class: "new"}, "New"), kind && h("span", {class: "kind"}, kind)),
             h("p", {class: "facts"}, (isLunar ? moonCoordinates(object) : skyFacts(object)).map((fact) => h("span", null, fact))),
             description && h("p", null, description),
             h("p", {class: "links"}, links.map(({label, url}) => h("a", {href: url}, label))),
