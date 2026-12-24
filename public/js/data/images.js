@@ -450,10 +450,10 @@ export const IMAGES = {
     },
     "M65": {
         "slug": "m65",
-        "file": "Messier 65 through the years.jpg",
-        "author": "ESA/Hubble & NASA",
-        "license": "Public domain",
-        "source": "https://commons.wikimedia.org/wiki/File:Messier_65_through_the_years.jpg"
+        "file": "M65 Galaxy from the Mount Lemmon SkyCenter Schulman Telescope courtesy Adam Block.jpg",
+        "author": "Ngc1535",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:M65_Galaxy_from_the_Mount_Lemmon_SkyCenter_Schulman_Telescope_courtesy_Adam_Block.jpg"
     },
     "M66": {
         "slug": "m66",
@@ -723,10 +723,10 @@ export const IMAGES = {
     },
     "M104": {
         "slug": "m104",
-        "file": "Sombrero Galaxy (heic2506a).jpg",
-        "author": "ESA/Hubble & NASA, K. Noll",
-        "license": "CC BY 4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Sombrero_Galaxy_(heic2506a).jpg"
+        "file": "The Sombrero Galaxy DylanODonnell.jpg",
+        "author": "Dylan O'Donnell, deography.com",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Sombrero_Galaxy_DylanODonnell.jpg"
     },
     "M105": {
         "slug": "m105",
@@ -765,10 +765,10 @@ export const IMAGES = {
     },
     "M110": {
         "slug": "m110",
-        "file": "Not So Dead After All (48763200193).jpg",
-        "author": "European Space Agency",
+        "file": "Dwarf Elliptical Galaxy Messier 110.png",
+        "author": "NASA Hubble",
         "license": "CC BY 2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Not_So_Dead_After_All_(48763200193).jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Dwarf_Elliptical_Galaxy_Messier_110.png"
     },
     "Albireo": {
         "slug": "albireo",
@@ -826,6 +826,13 @@ export const IMAGES = {
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Almach_dpeach_crop.jpg"
     },
+    "Epsilon Lyrae": {
+        "slug": "epsilon-lyrae",
+        "file": "Epsilon Lyrae the double-double.jpg",
+        "author": "Nikolay NIkolov",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Epsilon_Lyrae_the_double-double.jpg"
+    },
     "Castor": {
         "slug": "castor",
         "file": "Castor DSS.png",
@@ -835,10 +842,10 @@ export const IMAGES = {
     },
     "Izar": {
         "slug": "izar",
-        "file": "Boötes constellation map.svg",
-        "author": "Bootes_constellation_map.png : Torsten Bronger derivative work: Kxx ( talk )",
-        "license": "CC BY-SA 3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Bo%C3%B6tes_constellation_map.svg"
+        "file": "A photo of the star Epsilon Bootis.jpg",
+        "author": "Nikolay Nikolov",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:A_photo_of_the_star_Epsilon_Bootis.jpg"
     },
     "NGC 7662": {
         "slug": "ngc-7662",
@@ -996,31 +1003,31 @@ export const IMAGES = {
     },
     "Apollo 12": {
         "slug": "apollo-12",
-        "file": "Surveyor 3-Apollo 12.jpg",
-        "author": "NASA, Alan L. Bean",
+        "file": "First Look- Apollo 12 and Surveyor 3 (LROC141 - M104662862R a12 area).jpg",
+        "author": "NASA/GSFC/Arizona State University",
         "license": "Public domain",
-        "source": "https://commons.wikimedia.org/wiki/File:Surveyor_3-Apollo_12.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:First_Look-_Apollo_12_and_Surveyor_3_(LROC141_-_M104662862R_a12_area).jpg"
     },
     "Apollo 14": {
         "slug": "apollo-14",
-        "file": "Apollo 14 Shepard.jpg",
-        "author": "Edgar D. Mitchell / NASA",
+        "file": "LRO Apollo14 landing site 369441main lroc apollo14 lrg.jpg",
+        "author": "NASA/Goddard Space Flight Center/Arizona State University",
         "license": "Public domain",
-        "source": "https://commons.wikimedia.org/wiki/File:Apollo_14_Shepard.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:LRO_Apollo14_landing_site_369441main_lroc_apollo14_lrg.jpg"
     },
     "Apollo 15": {
         "slug": "apollo-15",
-        "file": "AS15-88-11866 - Apollo 15 flag, rover, LM, Irwin - restoration1.jpg",
-        "author": "NASA Johnson Space Center Restored by Bammesk",
+        "file": "Apollo 15- Follow the Tracks (6816337786).jpg",
+        "author": "NASA Goddard Space Flight Center from Greenbelt, MD, USA",
         "license": "Public domain",
-        "source": "https://commons.wikimedia.org/wiki/File:AS15-88-11866_-_Apollo_15_flag,_rover,_LM,_Irwin_-_restoration1.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Apollo_15-_Follow_the_Tracks_(6816337786).jpg"
     },
     "Apollo 16": {
         "slug": "apollo-16",
-        "file": "John W. Young on the Moon.jpg",
-        "author": "Charlie Duke",
+        "file": "LROC’s First Look at the Apollo Landing Sites (LROC157 - A16LEMa 1000).png",
+        "author": "NASA/GSFC/Arizona State University",
         "license": "Public domain",
-        "source": "https://commons.wikimedia.org/wiki/File:John_W._Young_on_the_Moon.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:LROC%E2%80%99s_First_Look_at_the_Apollo_Landing_Sites_(LROC157_-_A16LEMa_1000).png"
     },
     "Apollo 17": {
         "slug": "apollo-17",
