@@ -77,8 +77,8 @@ h1 { font-size: 24px; font-weight: 600; line-height: 1.25; }
 .photo { flex: none; width: 84px; height: 84px; background: var(--raised); }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .details { flex: 1; min-width: 0; }
-.object h2 { font-size: 17px; font-weight: 600; line-height: 1.25; }
-.kind { margin-left: 8px; color: var(--muted); font-size: 14px; font-weight: 400; }
+.object h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: 17px; font-weight: 600; line-height: 1.25; }
+.kind { color: var(--muted); font-size: 14px; font-weight: 400; }
 .new { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 3px; background: var(--target); color: var(--night); font-size: 12px; font-weight: 600; line-height: 18px; vertical-align: 2px; }
 .facts, .links { display: flex; flex-wrap: wrap; gap: 0 14px; }
 .details .facts { margin: 2px 0; }
@@ -118,7 +118,8 @@ html:has(.full-screen[open]) { overflow: hidden; }
 .big-photo { display: block; width: 100%; max-height: 60dvh; object-fit: contain; background: #000; }
 .object-view .body { display: grid; gap: 20px; padding: 16px 14px 32px; }
 .object-view h2 { margin: 0; font-size: 24px; line-height: 1.25; }
-.object-view .kind { margin: 0; font-size: 15px; }
+.object .new { margin: 0; }
+.object-view .kind { font-size: 15px; }
 .object-view .description { max-width: 65ch; margin-top: 10px; }
 .object-view dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 18px; margin: 14px 0; }
 .object-view dt { color: var(--muted); }
