@@ -1,0 +1,22 @@
+{
+    "Moon map": {"file": "FullMoon2010.jpg"},
+    "Moon": {"file": "FullMoon2010.jpg"},
+    "Albireo": {"file": "NewAlbireo.jpg"},
+    "Jupiter": {"file": "Jupiter.jpg"},
+    "Venus": {"file": "Venus-real color.jpg"},
+    "Mizar": {"file": "Mizar and Alcor.png"},
+    "Almach": {"file": "Almach dpeach crop.jpg"},
+    "Castor": {"file": "Castor DSS.png"},
+    "Izar": {"file": "A photo of the star Epsilon Bootis.jpg"},
+    "Epsilon Lyrae": {"file": "Double Double June 9 2025.png"},
+    "NGC 6992": {"file": "NGC6992 Veil Nebula Supernova Remnant from the Mount Lemmon SkyCenter Schulman Telescope courtesy Adam Block.jpg"},
+    "M110": {"file": "Noao-m110-cropped.jpg"},
+    "M65": {"file": "M65 Galaxy from the Mount Lemmon SkyCenter Schulman Telescope courtesy Adam Block.jpg"},
+    "M104": {"file": "Sombrero Galaxy– The Universe’s Dusty Brimmed Hat (noirlab2612a).jpg"},
+    "Apollo 11": {"file": "Apollo 11- 'A Stark Beauty All Its Own' (6962456839).jpg"},
+    "Apollo 12": {"file": "First Look- Apollo 12 and Surveyor 3 (LROC141 - M104662862R a12 area).jpg"},
+    "Apollo 14": {"file": "LRO Apollo14 landing site 369441main lroc apollo14 lrg.jpg"},
+    "Apollo 15": {"file": "Apollo 15- Follow the Tracks (6816337786).jpg"},
+    "Apollo 16": {"file": "LROC’s First Look at the Apollo Landing Sites (LROC157 - A16LEMa 1000).png"},
+    "Apollo 17": {"file": "Apollo 17 LM Challenger LRO.png"}
+}
