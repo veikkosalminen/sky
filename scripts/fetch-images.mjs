@@ -2,7 +2,8 @@
 // their credits to public/js/data/images.js. Run by .github/workflows/images.yml.
 //
 // The picture is the main picture of the object's Wikipedia article. To use another
-// one, add {"file": "name on Wikimedia Commons"} to image-sources.json.
+// one, add {"file": "name on Wikimedia Commons"} to image-sources.json. With
+// {"search": "words"} the log lists matching files on Commons to choose from.
 // Needs Node 22 and ImageMagick.
 
 import {execFileSync} from "node:child_process"
@@ -31,7 +32,7 @@ async function get(url) {
 async function query(host, params) {
     const search = new URLSearchParams({action: "query", format: "json", formatversion: 2, redirects: 1, ...params})
     const {query} = await (await get(`https://${host}/w/api.php?${search}`)).json()
-    return query.pages[0]
+    return query?.pages ?? []
 }
 
 function toText(html = "") {
@@ -39,9 +40,21 @@ function toText(html = "") {
     return html.replace(/<[^>]*>/g, " ").replace(/&(#?\w+);/g, (all, name) => entities[name] ?? all).replace(/\s+/g, " ").trim()
 }
 
+async function searchImages(words) {
+    const pages = await query("commons.wikimedia.org", {
+        generator: "search", gsrsearch: `${words} filetype:bitmap`, gsrnamespace: 6, gsrlimit: 25,
+        prop: "imageinfo", iiprop: "size|extmetadata",
+    })
+    return pages.sort((a, b) => a.index - b.index).map(({title, imageinfo: [{width, height, extmetadata}]}) =>
+        `    ${title} | ${width}x${height} | ${toText(extmetadata.LicenseShortName?.value)} | ${toText(extmetadata.ImageDescription?.value).slice(0, 110)}`)
+}
+
 async function fetchImage(name, wikiPage) {
+    const words = sources[name]?.search
+    if (words) throw new Error(`choose a file\n${(await searchImages(words)).join("\n")}`)
+
     const file = sources[name]?.file
-        ?? (await query("en.wikipedia.org", {titles: decodeURIComponent(wikiPage), prop: "pageimages", piprop: "name", pilicense: "free"})).pageimage
+        ?? (await query("en.wikipedia.org", {titles: decodeURIComponent(wikiPage), prop: "pageimages", piprop: "name", pilicense: "free"}))[0]?.pageimage
     if (!file) throw new Error("article has no free picture")
 
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-")
@@ -50,7 +63,7 @@ async function fetchImage(name, wikiPage) {
     const title = file.replaceAll("_", " ")
     if (previous[name]?.file === title && existsSync(large)) return previous[name]
 
-    const page = await query("commons.wikimedia.org", {
+    const [page] = await query("commons.wikimedia.org", {
         titles: `File:${file}`, prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: 1280,
     })
     const info = page.imageinfo?.[0]

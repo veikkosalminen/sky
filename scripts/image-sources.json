@@ -3,5 +3,20 @@
     "Moon": {"file": "FullMoon2010.jpg"},
     "Albireo": {"file": "NewAlbireo.jpg"},
     "Jupiter": {"file": "Jupiter.jpg"},
-    "Venus": {"file": "Venus-real color.jpg"}
+    "Venus": {"file": "Venus-real color.jpg"},
+    "Mizar": {"search": "Mizar Alcor stars"},
+    "Almach": {"search": "Almach OR \"Gamma Andromedae\" star"},
+    "Castor": {"search": "Castor \"Alpha Geminorum\" star telescope"},
+    "Izar": {"search": "Izar \"Epsilon Boötis\" star"},
+    "Epsilon Lyrae": {"search": "\"Epsilon Lyrae\""},
+    "NGC 6992": {"search": "NGC 6992 Veil Nebula"},
+    "M110": {"search": "Messier 110 NGC 205 galaxy"},
+    "M65": {"search": "Messier 65 galaxy"},
+    "M104": {"search": "Messier 104 Sombrero galaxy"},
+    "Apollo 11": {"search": "Apollo 11 landing site LRO"},
+    "Apollo 12": {"search": "Apollo 12 landing site LRO"},
+    "Apollo 14": {"search": "Apollo 14 landing site LRO"},
+    "Apollo 15": {"search": "Apollo 15 landing site LRO"},
+    "Apollo 16": {"search": "Apollo 16 landing site LRO"},
+    "Apollo 17": {"search": "Apollo 17 landing site LRO"}
 }
