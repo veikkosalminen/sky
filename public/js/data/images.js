@@ -814,24 +814,24 @@ export const IMAGES = {
     },
     "Mizar": {
         "slug": "mizar",
-        "file": "Ursa Major constellation map.svg",
-        "author": "Ursa_major_constellation_map.png : Torsten Bronger derivative work: Kxx ( talk )",
-        "license": "CC BY-SA 3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Ursa_Major_constellation_map.svg"
+        "file": "Mizar and Alcor.jpg",
+        "author": "Nikolay Nikolov",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mizar_and_Alcor.jpg"
     },
     "Almach": {
         "slug": "almach",
-        "file": "Andromeda constellation map.svg",
-        "author": "Andromeda_constellation_map.png : Torsten Bronger derivative work: Kxx ( talk )",
-        "license": "CC BY-SA 3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Andromeda_constellation_map.svg"
+        "file": "Almach dpeach crop.jpg",
+        "author": "Damian Peach",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Almach_dpeach_crop.jpg"
     },
     "Castor": {
         "slug": "castor",
-        "file": "Gemini constellation map.svg",
-        "author": "Gemini_constellation_map.png : Torsten Bronger derivative work: Kxx ( talk )",
-        "license": "CC BY-SA 3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Gemini_constellation_map.svg"
+        "file": "Castor DSS.png",
+        "author": "Roberto Mura",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Castor_DSS.png"
     },
     "Izar": {
         "slug": "izar",
@@ -877,10 +877,10 @@ export const IMAGES = {
     },
     "NGC 6992": {
         "slug": "ngc-6992",
-        "file": "Veil Nebula - NGC6960.jpg",
-        "author": "Ken Crawford",
-        "license": "CC BY-SA 3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Veil_Nebula_-_NGC6960.jpg"
+        "file": "NGC6992 Veil Nebula Supernova Remnant from the Mount Lemmon SkyCenter Schulman Telescope courtesy Adam Block.jpg",
+        "author": "Ngc1535",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:NGC6992_Veil_Nebula_Supernova_Remnant_from_the_Mount_Lemmon_SkyCenter_Schulman_Telescope_courtesy_Adam_Block.jpg"
     },
     "NGC 2403": {
         "slug": "ngc-2403",
@@ -989,10 +989,10 @@ export const IMAGES = {
     },
     "Apollo 11": {
         "slug": "apollo-11",
-        "file": "A Man on the Moon, AS11-40-5903 (cropped).jpg",
-        "author": "Neil A. Armstrong",
+        "file": "Apollo 11- 'A Stark Beauty All Its Own' (6962456839).jpg",
+        "author": "NASA Goddard Space Flight Center from Greenbelt, MD, USA",
         "license": "Public domain",
-        "source": "https://commons.wikimedia.org/wiki/File:A_Man_on_the_Moon,_AS11-40-5903_(cropped).jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Apollo_11-_%27A_Stark_Beauty_All_Its_Own%27_(6962456839).jpg"
     },
     "Apollo 12": {
         "slug": "apollo-12",
@@ -1024,10 +1024,10 @@ export const IMAGES = {
     },
     "Apollo 17": {
         "slug": "apollo-17",
-        "file": "Eugene Cernan at the LM, Apollo 17, AS17-134-20378.jpg",
-        "author": "Harrison Schmitt / Apollo 17",
+        "file": "Apollo 17 LM Challenger LRO.png",
+        "author": "NASA/GSFC/Arizona State University",
         "license": "Public domain",
-        "source": "https://commons.wikimedia.org/wiki/File:Eugene_Cernan_at_the_LM,_Apollo_17,_AS17-134-20378.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Apollo_17_LM_Challenger_LRO.png"
     },
     "Archimedes": {
         "slug": "archimedes",
