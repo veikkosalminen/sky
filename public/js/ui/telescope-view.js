@@ -10,13 +10,14 @@ const UPDATE_INTERVAL = 1000
 /** Shows where the object is and, if a telescope is configured, where it points and a button to turn it */
 export function openTelescope(object) {
     const map = h("div")
-    const position = h("div", {class: "mb-4"})
+    const position = h("p", {class: "facts"})
     const button = h("button", {
-        class: "button is-primary mt-6 is-loading",
+        class: "primary",
+        disabled: true,
         onclick: () => turnTelescope(object.radec).catch(console.error),
     }, "Turn telescope")
 
-    const drawMap = (telescope) => map.replaceChildren(skyMap({goal: object.altaz, telescope, size: 300}))
+    const drawMap = (telescope) => map.replaceChildren(skyMap({goal: object.altaz, telescope, size: 280}))
 
     let timer
     let isOpen = true
@@ -25,20 +26,20 @@ export function openTelescope(object) {
             const telescope = await getTelescopeAltaz()
             drawMap(telescope)
             position.replaceChildren(
-                h("p", null, `ALT: ${degreesMinutesSeconds(telescope.alt)}`),
-                h("p", null, `AZ: ${degreesMinutesSeconds(telescope.az)}`),
+                h("span", null, `Alt ${degreesMinutesSeconds(telescope.alt)}`),
+                h("span", null, `Az ${degreesMinutesSeconds(telescope.az)}`),
             )
-            button.classList.remove("is-loading")
+            button.disabled = false
         } catch (e) {
             console.error(e)
-            button.classList.add("is-loading")
+            button.disabled = true
         }
         if (isOpen) timer = setTimeout(update, UPDATE_INTERVAL)
     }
 
     drawMap()
     openModal(
-        () => h("div", {class: "is-flex is-flex-direction-column is-align-items-center"}, position, map, telescopeUrl && button),
+        () => h("div", {class: "telescope"}, h("h2", null, object.name), map, telescopeUrl && [position, button]),
         {onClosed: () => {
             isOpen = false
             clearTimeout(timer)

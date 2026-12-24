@@ -22,6 +22,18 @@ const IMAGE_FOLDERS = {
     DN: "diffusenebulae",
 }
 
+const TYPE_NAMES = {
+    OC: "Open cluster",
+    GC: "Globular cluster",
+    dbl: "Double star",
+    SG: "Spiral galaxy",
+    EG: "Elliptical galaxy",
+    IR: "Irregular galaxy",
+    IG: "Irregular galaxy",
+    PN: "Planetary nebula",
+    DN: "Diffuse nebula",
+}
+
 export const FILTERS = [
     {name: null, label: "Recommended"},
     {name: "messier", label: "Messier"},
@@ -31,14 +43,14 @@ export const FILTERS = [
     {name: "lunar", label: "Lunar"},
 ]
 
-// Azimuth ranges. On the sky map north is up and east is left, as when looking up.
-const SECTORS = {
-    NW: [270, 360],
-    SW: [180, 270],
-    SE: [90, 180],
-    NE: [0, 90],
-}
-export const SECTOR_NAMES = [null, ...Object.keys(SECTORS)]
+// Azimuth ranges
+export const SECTORS = [
+    {name: null, label: "Whole sky", min: 0, max: 360},
+    {name: "NE", label: "Northeast", min: 0, max: 90},
+    {name: "SE", label: "Southeast", min: 90, max: 180},
+    {name: "SW", label: "Southwest", min: 180, max: 270},
+    {name: "NW", label: "Northwest", min: 270, max: 360},
+]
 
 /** The best objects to look at, best first. View is {lat, lon, date}. */
 export function getBestObjects(view, {filter, sector}) {
@@ -65,6 +77,7 @@ function addDeepSkyData(objects, view) {
             ...object,
             radec,
             altaz: radecToAltaz(radec, view),
+            kind: object.name === "M1" ? "Supernova remnant" : TYPE_NAMES[object.messiertype],
             img: object.img || `https://wsrv.nl/?url=astropixels.com/${folder}/images/${object.name}-01z.jpg`,
             links: getLinks(object, `Messier_${object.name.substring(1)}`, view),
         }
@@ -99,14 +112,14 @@ function addLunarData(targets, view) {
         altaz,
         // Moon phase (0-1) when the edge of the shadow is at the target
         phase: Math.round((target.lon + 90) / 180 * 100) / 100,
-        links: target.wiki ? [{label: "@Wikipedia", url: target.wiki}] : [],
+        links: target.wiki ? [{label: "Wikipedia", url: target.wiki}] : [],
     }))
 }
 
 function getLinks({name}, wikiPage, {lat, lon, date}) {
     return [
-        {label: "@wikipedia", url: `https://en.wikipedia.org/wiki/${wikiPage}`},
-        {label: "@stellarium", url: `https://stellarium-web.org/skysource/${name}?fov=120.00&date=${date.toISOString()}&lat=${lat}&lng=${lon}&elev=0`},
+        {label: "Wikipedia", url: `https://en.wikipedia.org/wiki/${wikiPage}`},
+        {label: "Stellarium", url: `https://stellarium-web.org/skysource/${name}?fov=120.00&date=${date.toISOString()}&lat=${lat}&lng=${lon}&elev=0`},
     ]
 }
 
@@ -118,8 +131,7 @@ function matchesFilter({type, messiertype, altaz, magnitude}, filter) {
 }
 
 function isInSector({altaz}, sector) {
-    if (!sector) return true
-    const [min, max] = SECTORS[sector]
+    const {min, max} = SECTORS.find(({name}) => name === sector)
     return altaz.az >= min && altaz.az < max
 }
 

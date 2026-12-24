@@ -1,20 +1,20 @@
 import {h} from "../dom.js"
 
-/** Modal without a close button is used when the user has to answer */
-export function modal({onClose}, ...children) {
-    return h("div", {class: "modal is-active"},
-        h("div", {class: "modal-background", onclick: onClose}),
-        h("div", {class: "modal-content"}, ...children),
-        onClose && h("button", {class: "modal-close is-large", "aria-label": "close", onclick: onClose}),
-    )
-}
-
-/** Opens a modal on top of the page. createContent gets a function that closes the modal. */
+/** Opens a dialog on top of the page. createContent gets a function that closes it. */
 export function openModal(createContent, {onClosed} = {}) {
-    const close = () => {
-        element.remove()
-        onClosed?.()
-    }
-    const element = modal({onClose: close}, createContent(close))
-    document.body.append(element)
+    const dialog = h("dialog", {
+        onclose: () => {
+            dialog.remove()
+            onClosed?.()
+        },
+        onclick: (event) => event.target === dialog && dialog.close(), // Tap outside
+    })
+    const close = () => dialog.close()
+
+    dialog.append(h("div", {class: "dialog-content"},
+        createContent(close),
+        h("button", {class: "close", type: "button", "aria-label": "Close", onclick: close}, "×"),
+    ))
+    document.body.append(dialog)
+    dialog.showModal()
 }

@@ -15,6 +15,11 @@ export const degreesMinutesSeconds = (degrees) => {
     return `${sign}${Math.floor(totalSeconds / 3600)}° ${pad(Math.floor(totalSeconds / 60) % 60)}' ${pad(totalSeconds % 60)}"`
 }
 
+const DIRECTIONS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+
+/** Azimuth as a compass direction, 185 is "S" */
+export const compassDirection = (azimuth) => DIRECTIONS[Math.round(azimuth / 45) % 8]
+
 /** "Today 18:00" or "24.Dec 18:00" */
 export const headerDate = (date) => {
     const isToday = date.toDateString() === new Date().toDateString()

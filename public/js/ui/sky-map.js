@@ -1,7 +1,8 @@
 import {h} from "../dom.js"
 
-const LINE_COLOR = "#0055ab"
-const SKY_COLOR = "#061329"
+const LINE_COLOR = "#46587c"
+const SKY_COLOR = "#1b2640"
+const TARGET_COLOR = "#ffd76a"
 const CENTER = 400
 const RADIUS = 380
 
@@ -20,47 +21,39 @@ function altazToPoint({alt, az}) {
 }
 
 /** Map of the sky with the object in yellow and the telescope in red */
-export function skyMap({goal, telescope, size, onclick}) {
+export function skyMap({goal, telescope, size}) {
     const isIcon = size < 100
 
-    return svg(size, {onclick},
+    return svg(size, {},
         circle(CENTER, CENTER, RADIUS, {stroke: LINE_COLOR, fill: SKY_COLOR, "stroke-width": 10}),
         circle(CENTER, CENTER, 200, {stroke: LINE_COLOR, fill: "none", "stroke-width": 7}),
         line(20, 400, 780, 400, 10),
         line(400, 20, 400, 780, 10),
         line(130, 130, 670, 670, 3),
         line(670, 130, 130, 670, 3),
-        circle(...altazToPoint(goal), isIcon ? 30 : 10, {fill: "yellow"}),
-        telescope && circle(...altazToPoint(telescope), 5, {fill: "red", stroke: "red"}),
+        circle(...altazToPoint(goal), isIcon ? 45 : 14, {fill: TARGET_COLOR}),
+        telescope && circle(...altazToPoint(telescope), 9, {fill: "#ff6b5e"}),
     )
 }
 
 /** The moon with a circle around the target */
-export function moonIcon({lat, lon}) {
-    const position = "position: absolute; left: 0; top: 0"
-
-    return h("div", {style: "position: relative; width: 48px; height: 48px"},
-        h("img", {style: position, width: 48, height: 48, alt: "", src: "https://www.solarsystemscope.com/spacepedia/images/handbook/renders/moon.png"}),
-        svg(48, {style: position},
-            circle(CENTER + lon / 90 * RADIUS, CENTER - lat / 90 * RADIUS, 60, {stroke: "yellow", fill: "none", "stroke-width": 20}),
+export function moonMap({lat, lon}, size) {
+    return h("div", {class: "moon-map", style: `width: ${size}px; height: ${size}px`},
+        h("img", {width: size, height: size, alt: "", src: "https://www.solarsystemscope.com/spacepedia/images/handbook/renders/moon.png"}),
+        svg(size, {},
+            circle(CENTER + lon / 90 * RADIUS, CENTER - lat / 90 * RADIUS, 70, {stroke: TARGET_COLOR, fill: "none", "stroke-width": 28}),
         ),
     )
 }
 
-/** Shows the selected quarter of the sky map, or all of them */
-export function sectorIcon({sector, onclick}) {
-    const quarters = {NW: [1, -1], SW: [1, 1], SE: [-1, 1], NE: [-1, -1]} // Directions from the center on the map
+/** The moon as it looks from the northern hemisphere. Phase is 0 (new) - 0.5 (full) - 1. */
+export function moonPhaseIcon(phase) {
+    const waning = phase > 0.5
+    const terminator = Math.cos(phase * 2 * Math.PI) // 1 = new, 0 = half, -1 = full
+    const lit = `M 0 -${RADIUS} A ${RADIUS} ${RADIUS} 0 0 1 0 ${RADIUS} A ${Math.abs(terminator) * RADIUS} ${RADIUS} 0 0 ${terminator > 0 ? 0 : 1} 0 -${RADIUS}`
 
-    return svg(20, {onclick},
-        Object.entries(quarters)
-            .filter(([name]) => !sector || name === sector)
-            .map(([, [x, y]]) => {
-                const sweep = x === y ? 1 : 0
-                return h("g", null,
-                    h("path", {fill: SKY_COLOR, stroke: LINE_COLOR, "stroke-width": 10, d: `M 400 400 h ${x * 380} a 380 380 0 0 ${sweep} ${-x * 380} ${y * 380} Z`}),
-                    h("path", {fill: "none", stroke: LINE_COLOR, "stroke-width": 7, d: `M 400 400 h ${x * 200} a 200 200 0 0 ${sweep} ${-x * 200} ${y * 200}`}),
-                    line(400, 400, 400 + x * 280, 400 + y * 280, 3),
-                )
-            }),
+    return svg(18, {"aria-hidden": "true"},
+        circle(CENTER, CENTER, RADIUS, {fill: LINE_COLOR}),
+        h("path", {d: lit, fill: "#f1ead2", transform: `translate(${CENTER} ${CENTER}) scale(${waning ? -1 : 1} 1)`}),
     )
 }

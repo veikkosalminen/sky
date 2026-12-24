@@ -16,12 +16,11 @@ Plain JavaScript modules in `public/`. No build and no npm. Start any static ser
 - `js/location.js` – address search and saved location
 - `js/config.js` – telescope address
 - `js/data/` – list of sky objects
-- `js/ui/` – what you see on the page
+- `js/ui/`, `styles.css` – what you see on the page
 
 A pull request gets a preview address. Merging to `main` publishes the site.
 
 ## Dependencies ⚠️
 
 - Calculations of the sun, the moon and planets: https://github.com/0xStarcat/Moshier-Ephemeris-JS (in `public/vendor`)
-- Styles: Bulma and Bulmaswatch from a CDN
 - Address search: OpenStreetMap Nominatim ([usage policy](https://operations.osmfoundation.org/policies/nominatim/))

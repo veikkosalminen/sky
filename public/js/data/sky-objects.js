@@ -1207,7 +1207,7 @@ export function getSkyObjects() {
     others: [
         { name:"Albireo", stars: 3, type:"others", ra: "19:30:43",
             dec: "+27:57:34",
-            "magnitude": "5.11",description:"Duoble Star", img: "https://upload.wikimedia.org/wikipedia/commons/f/f5/NewAlbireo.jpg" }
+            "magnitude": "5.11",description:"Double star", img: "https://upload.wikimedia.org/wikipedia/commons/f/f5/NewAlbireo.jpg" }
     ],
 
     planets: [
@@ -1215,7 +1215,7 @@ export function getSkyObjects() {
         { name:"Saturn", stars: 3, type:"planet", description:"Planet", img: "https://space-facts.com/wp-content/uploads/saturn.png"},
         { name:"Venus", stars: 2, type:"planet", description:"Planet", img: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg?20151107142137"},
         { name:"Jupiter", stars: 3, type:"planet", description:"Planet", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Jupiter.jpg/600px-Jupiter.jpg"},
-        { name:"Moon", stars: 3, type:"planet", description:"Planet", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/631px-FullMoon2010.jpg"},
+        { name:"Moon", stars: 3, type:"planet", description:"Earth’s moon", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/631px-FullMoon2010.jpg"},
     ],
 
     lunarTargets: [

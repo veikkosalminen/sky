@@ -1,5 +1,3 @@
-const MOON_PHASE_ICONS = ["🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"]
-
 /**
  * Positions of the given bodies ("sun", "moon", "mars"...) seen from a place.
  * Calculated with https://github.com/0xStarcat/Moshier-Ephemeris-JS
@@ -32,7 +30,6 @@ export function getMoonAndSun(view) {
         moonAlt: getAltaz(moon).alt,
         phase,
         illumination: 1 - Math.abs(phase - 0.5) * 2,
-        phaseIcon: MOON_PHASE_ICONS[Math.floor(phase * 8) % 8],
     }
 }
 

@@ -21,6 +21,7 @@ function render() {
     if (!state.coords) return root.replaceChildren(locationForm({onSelect: setCoords}))
 
     const view = {...state.coords, date: state.date}
+    const focusedId = document.activeElement?.id
     root.replaceChildren(skyPage({
         view,
         objects: getBestObjects(view, state),
@@ -29,6 +30,7 @@ function render() {
         onChange: update,
         onChangeLocation: () => setCoords(null),
     }))
+    if (focusedId) document.getElementById(focusedId)?.focus()
 }
 
 const coords = loadLocation()

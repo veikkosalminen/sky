@@ -16,6 +16,6 @@ export function h(tag, attributes, ...children) {
         else if (value !== false && value != null) element.setAttribute(name, value)
     }
 
-    element.append(...children.flat().filter((child) => child != null && child !== false))
+    element.append(...children.flat(Infinity).filter((child) => child != null && child !== false))
     return element
 }
