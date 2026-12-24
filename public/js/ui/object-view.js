@@ -1,4 +1,5 @@
 import {telescopeUrl} from "../config.js"
+import {IMAGES} from "../data/images.js"
 import {h} from "../dom.js"
 import {compassDirection, degreesMinutesSeconds, moonCoordinates, wholeDegrees} from "../format.js"
 import {getTelescopeAltaz, turnTelescope} from "../telescope.js"
@@ -24,14 +25,18 @@ export function openObject(object) {
                     description && h("p", {class: "description"}, description),
                     h("dl", null, getFacts(object).map(([label, value]) => [h("dt", null, label), h("dd", null, value)])),
                     h("p", {class: "links"}, links.map(({label, url}) => h("a", {href: url}, label))),
-                    image && h("p", {class: "credit"},
-                        "Photo: ", h("a", {href: image.source}, `${image.author}, ${image.license}`)),
+                    image && credit("Photo", image),
+                    object.type === "lunar" && credit("Moon map", IMAGES["Moon map"]),
                 ),
                 h("div", {class: "big-map"}, map.element),
             ),
         ),
         {fullScreen: true, onClosed: map.stop},
     )
+}
+
+function credit(label, {author, license, source}) {
+    return h("p", {class: "credit"}, `${label}: `, h("a", {href: source}, `${author}, ${license}`))
 }
 
 function getFacts({type, altaz, magnitude, constellation, NGC, lat, lon}) {

@@ -92,7 +92,7 @@ async function fetchImage(name, wikiPage) {
     return {
         slug,
         file: title,
-        author: toText(meta.Artist?.value).slice(0, 120) || "Unknown",
+        author: toText(meta.Artist?.value) || "Unknown",
         license,
         source: info.descriptionurl,
     }
