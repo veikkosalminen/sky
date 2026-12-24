@@ -1,4 +1,4 @@
-function getSkyObjects() {
+export function getSkyObjects() {
 
     return {
      messier: [
