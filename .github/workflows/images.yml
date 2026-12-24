@@ -1,0 +1,28 @@
+# Downloads the pictures of the objects when objects or picture sources change on a branch
+name: Fetch images
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - scripts/**
+      - public/js/data/sky-objects.js
+permissions:
+  contents: write
+concurrency: images-${{ github.ref }}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -q && sudo apt-get install -yq imagemagick webp
+      - run: node scripts/fetch-images.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images public/js/data/images.js
+          git diff --cached --quiet || (git commit -m "Update images" && git pull --rebase && git push)
