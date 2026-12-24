@@ -82,7 +82,8 @@ h1 { font-size: 24px; font-weight: 600; line-height: 1.25; }
 .facts, .links { display: flex; flex-wrap: wrap; gap: 0 14px; }
 .details .facts { margin: 2px 0; }
 .details p:not(.facts) { color: var(--muted); font-size: 14px; }
-.links a { padding: 3px 0; }
+.links a { padding: 3px 0; color: #8391ad; text-decoration: none; }
+.links a:hover { color: var(--link); }
 
 .side { display: flex; flex: none; flex-direction: column; align-items: center; gap: 4px; }
 .side svg, .moon-map img { display: block; }
