@@ -34,6 +34,15 @@ const TYPE_NAMES = {
     DN: "Diffuse nebula",
 }
 
+const CONSTELLATIONS = {
+    AND: "Andromeda", AQR: "Aquarius", AUR: "Auriga", CAP: "Capricornus", CAS: "Cassiopeia", CET: "Cetus",
+    CMA: "Canis Major", CNC: "Cancer", COM: "Coma Berenices", CVN: "Canes Venatici", CYG: "Cygnus", GEM: "Gemini",
+    HER: "Hercules", HYA: "Hydra", LEO: "Leo", LEP: "Lepus", LYR: "Lyra", MON: "Monoceros", OPH: "Ophiuchus",
+    ORI: "Orion", PEG: "Pegasus", PER: "Perseus", PSC: "Pisces", PUP: "Puppis", SCO: "Scorpius", SCT: "Scutum",
+    SER: "Serpens", SGE: "Sagitta", SGR: "Sagittarius", TAU: "Taurus", TRI: "Triangulum", UMA: "Ursa Major",
+    VIR: "Virgo", VUL: "Vulpecula",
+}
+
 export const FILTERS = [
     {name: null, label: "Recommended"},
     {name: "messier", label: "Messier"},
@@ -77,6 +86,7 @@ function addDeepSkyData(objects, view) {
             ...object,
             radec,
             altaz: radecToAltaz(radec, view),
+            constellation: CONSTELLATIONS[object.constellation],
             kind: object.name === "M1" ? "Supernova remnant" : TYPE_NAMES[object.messiertype],
             img: object.img || `https://wsrv.nl/?url=astropixels.com/${folder}/images/${object.name}-01z.jpg`,
             links: getLinks(object, `Messier_${object.name.substring(1)}`, view),

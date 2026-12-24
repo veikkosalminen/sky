@@ -20,6 +20,12 @@ const DIRECTIONS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
 /** Azimuth as a compass direction, 185 is "S" */
 export const compassDirection = (azimuth) => DIRECTIONS[Math.round(azimuth / 45) % 8]
 
+/** Place on the moon: ["0.7° N", "23.5° E"] */
+export const moonCoordinates = ({lat, lon}) => [
+    `${Math.abs(lat).toFixed(1)}° ${lat < 0 ? "S" : "N"}`,
+    `${Math.abs(lon).toFixed(1)}° ${lon < 0 ? "W" : "E"}`,
+]
+
 /** "Today 18:00" or "24.Dec 18:00" */
 export const headerDate = (date) => {
     const isToday = date.toDateString() === new Date().toDateString()
