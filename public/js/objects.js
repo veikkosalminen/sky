@@ -2,7 +2,6 @@ import {getAltaz, getEphemeris, getMoonAndSun} from "./astronomy.js"
 import {getSkyObjects} from "./data/sky-objects.js"
 import {parseSexagesimal, radecToAltaz} from "./radec-to-altaz.js"
 
-const MAX_OBJECTS = 30
 const MIN_ALTITUDE = 10
 const MAX_MAGNITUDE = 8.5
 
@@ -61,7 +60,7 @@ export const SECTORS = [
     {name: "NW", label: "Northwest", min: 270, max: 360},
 ]
 
-/** The best objects to look at, best first. View is {lat, lon, date}. */
+/** Objects matching the filters, best first. View is {lat, lon, date}. */
 export function getBestObjects(view, {filter, sector}) {
     const {messier, others, planets, lunarTargets} = getSkyObjects()
     const moon = getMoonAndSun(view)
@@ -74,7 +73,6 @@ export function getBestObjects(view, {filter, sector}) {
         .filter((object) => matchesFilter(object, filter) && isInSector(object, sector))
         .map((object) => ({...object, points: object.type === "lunar" ? getLunarPoints(object, moon) : getPoints(object)}))
         .sort((a, b) => b.points - a.points)
-        .slice(0, MAX_OBJECTS)
 }
 
 function addDeepSkyData(objects, view) {
